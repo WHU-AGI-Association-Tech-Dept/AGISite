@@ -1,0 +1,48 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import DownloadLink from '../../components/DownloadLink.astro';
+import { showcaseEntries } from '../../data/showcase';
+import { withBase } from '../../utils/paths';
+
+export function getStaticPaths() {
+  return showcaseEntries.map(item => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+
+<Layout title={item.title} description={item.summary}>
+  <article class="shell work-detail">
+    <header class="work-heading">
+      <p class="work-kicker">{item.edition} · {item.type}</p>
+      <h1>{item.title}</h1>
+      <p class="work-author">{item.author} · {item.identity}</p>
+    </header>
+    <figure class="work-photograph"><img src={withBase(item.cover)} alt={item.coverAlt} width="1400" height="933" /></figure>
+    <div class="work-information">
+      <section class="work-abstract" aria-labelledby="abstract-title"><h2 id="abstract-title">内容摘要</h2><p>{item.summary}</p></section>
+      <aside class="work-resources" aria-labelledby="resources-title">
+        <h2 id="resources-title">相关资料</h2>
+        <dl><div><dt>日期</dt><dd><time datetime={item.eventDate.replaceAll('.', '-')}>{item.eventDate}</time></dd></div><div><dt>地点</dt><dd>{item.venue}</dd></div></dl>
+        <DownloadLink href={item.attachment ?? undefined} />
+      </aside>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .work-detail { width: min(1160px, 100% - 80px); padding-block: 56px 80px; }
+  .work-heading { max-width: 1040px; margin-bottom: 36px; }
+  .work-kicker { color: var(--accent); font-size: 14px; margin-bottom: 18px; }
+  .work-heading h1 { color: var(--accent); font-size: clamp(30px, 3.2vw, 48px); line-height: 1.45; margin: 0 0 20px; }
+  .work-author { color: var(--muted); font-size: 15px; margin: 0; }
+  .work-photograph { margin: 0 0 44px; }
+  .work-photograph img { width: 100%; height: auto; }
+  .work-information { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: start; }
+  .work-information h2 { color: var(--accent); font-size: 25px; margin-bottom: 22px; }
+  .work-abstract p { font-size: 17px; line-height: 1.95; }
+  .work-resources { display: flex; flex-direction: column; align-items: start; background: var(--secondary); padding: 28px; }
+  .work-resources :global(.download-link) { margin-left: auto; }
+  .work-resources dl { display: grid; gap: 16px; margin: 0 0 28px; font-size: 14px; }
+  .work-resources dl > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }.work-resources dt { color: var(--muted); }.work-resources dd { margin: 0; }
+  @media (max-width: 760px) { .work-detail { width: calc(100% - 40px); padding-block: 36px 56px; }.work-information { grid-template-columns: 1fr; gap: 28px; }.work-resources { padding: 24px; }.work-photograph { margin-bottom: 28px; } }
+</style>

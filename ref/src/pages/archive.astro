@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { archiveItems } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<Layout title="内容归档">
+  <PageHero index="02" eyebrow="Content Archive" title="内容归档" />
+  <section class="listing shell">
+    <div class="archive-list">
+      {archiveItems.map((item) => (
+        <a class="archive-item" href={withBase(`/archive/${item.slug}`)}>
+          <span class="edition">{item.edition}</span>
+          <div><h2>{item.title}</h2><p>{item.summary}</p></div>
+          <div><span class="date">{item.date}</span><div class="tag-row">{item.tags.map((tag) => <span class="tag">{tag}</span>)}</div></div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

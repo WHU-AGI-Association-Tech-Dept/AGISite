@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+# Original icon references belong to the separate icon repository.
+/732ADB10CB4893EC5D41D1F5DA1B55EB.png
+/8B5361053A806146FA2D53C9C2E9E341.png
+# Upstream proprietary source is retained locally for reference only.
+/ref/sundai/

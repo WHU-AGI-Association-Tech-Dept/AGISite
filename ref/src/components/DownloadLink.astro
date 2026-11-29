@@ -1,0 +1,34 @@
+---
+import { withBase } from '../utils/paths';
+
+interface Props {
+  href?: string;
+  label?: string;
+  button?: boolean;
+}
+const { href, label = '下载资料', button = false } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag class:list={['download-link', button && 'download-button']} href={href ? withBase(href) : undefined} download={href ? true : undefined} type={!href ? 'button' : undefined} data-download-unavailable={!href || undefined}>
+  <span>{label}</span>
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 3v11m-4-4 4 4 4-4M4 17h12" stroke="currentColor" stroke-width="1.5" /></svg>
+</Tag>
+
+<script>
+  document.querySelectorAll('[data-download-unavailable]').forEach(button => {
+    button.addEventListener('click', () => window.alert('暂无可下载内容'));
+  });
+</script>
+
+<style>
+  .download-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; padding: 6px 0; border: 0; background: transparent; color: var(--accent); font-family: var(--sans); font-size: 13px; font-weight: 600; line-height: 1.5; transition: color .2s; }
+  svg { display: block; flex-shrink: 0; transition: transform .2s ease; }
+  .download-link:hover, .download-link:focus-visible { color: var(--accent-hover); }
+  .download-link:hover > span, .download-link:focus-visible > span { text-decoration: underline; text-underline-offset: 4px; }
+  .download-link:hover > svg, .download-link:focus-visible > svg { transform: translateY(3px); }
+  .download-button { padding: 12px 18px; background: var(--accent); color: white; transition: background .2s; }
+  .download-button:hover, .download-button:focus-visible { background: var(--accent-hover); color: white; }
+  @media (max-width: 760px) { .download-button { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { svg { transition: none; }.download-link:hover > svg, .download-link:focus-visible > svg { transform: none; } }
+</style>

@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { members } from '../data/site';
+---
+
+<Layout title="团队成员">
+  <PageHero index="03" eyebrow="Our Team" title="团队成员" />
+  <section class="listing shell">
+    <div class="committee-grid">
+      {members.map(member => (
+        <article class="member-card">
+          <div class="member-info"><h2>{member.name}</h2></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

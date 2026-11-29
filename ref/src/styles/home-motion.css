@@ -1,0 +1,23 @@
+/* Content is visible by default; only the observer prepares reveal states. */
+.reveal-item {
+  transition: opacity .8s ease, transform .9s cubic-bezier(.2, .65, .3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-pending { opacity: 0; transform: translateY(24px); }
+.campus-story.reveal-pending, .academic-column.reveal-pending { transform: translateY(24px) scale(.95); }
+.reveal-item:focus-within { opacity: 1; transform: none; transition-delay: 0ms; }
+.panorama-motion { clip-path: inset(0 var(--panorama-inset, 5%)); }
+.panorama-motion > img { transform: translateY(var(--panorama-shift, 0px)) scale(1.08); }
+@media (prefers-reduced-motion: no-preference) {
+  .cover-photograph { animation: cover-settle 2.4s cubic-bezier(.15, .6, .3, 1) both; }
+  .cover-heading > * { animation: cover-arrive 1s cubic-bezier(.2, .65, .3, 1) both; }
+  .cover-heading h1 { animation-delay: .12s; }
+  .cover-heading > span { animation-delay: .24s; }
+  @keyframes cover-settle { from { transform: scale(1.045); } to { transform: scale(1); } }
+  @keyframes cover-arrive { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item, .reveal-item.reveal-pending { opacity: 1; transform: none; transition: none; }
+  .panorama-motion { clip-path: none; }
+  .panorama-motion > img { transform: none; }
+}

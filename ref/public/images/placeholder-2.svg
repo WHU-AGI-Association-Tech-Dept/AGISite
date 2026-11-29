@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="933" viewBox="0 0 1400 933" role="img" aria-label="Image placeholder 2">
+  <rect width="1400" height="933" fill="#416978"/>
+  <circle cx="1050" cy="220" r="230" fill="#ffffff" opacity=".12"/>
+  <path d="M0 933V640L440 240l440 420 240-220 280 280v213Z" fill="#ffffff" opacity=".15"/>
+  <text x="70" y="850" fill="#ffffff" opacity=".65" font-family="sans-serif" font-size="42">IMAGE 02</text>
+</svg>

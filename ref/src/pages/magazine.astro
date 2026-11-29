@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<Layout title="Magazine">
+  <section class="magazine-empty">
+    <div class="mark" aria-hidden="true">M</div>
+    <p class="eyebrow">Website Magazine</p>
+    <h1>敬请期待。</h1>
+    <a class="text-link" href={withBase('/news')}>先阅读新闻 <span aria-hidden="true">→</span></a>
+  </section>
+</Layout>

@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { archiveItems } from '../../data/site';
+import DownloadLink from '../../components/DownloadLink.astro';
+import { withBase } from '../../utils/paths';
+import { getEntry, render } from 'astro:content';
+
+export function getStaticPaths() {
+  return archiveItems.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const entry = await getEntry('news', item.reportSlug);
+if (!entry) throw new Error(`Missing archive content for ${item.slug}`);
+const { Content } = await render(entry);
+---
+
+<Layout title={item.title} description={item.summary}>
+  <article class="article-page">
+    <header class="article-header article-width">
+      <div class="article-category"><span></span><strong>{item.edition}</strong></div>
+      <h1>{entry.data.title}</h1>
+      <div class="article-byline"><time>内容日期 · {item.date}</time><span>{item.venue}</span></div>
+    </header>
+    <div class="article-body article-width">
+      <div class="prose event-report"><Content /></div>
+      <div class="prose event-resources">
+        <h2>相关内容</h2>
+        <dl class="archive-agenda">{item.agenda.map(talk => <div><dt>{talk.title}</dt><dd>{talk.type} · {talk.speaker}</dd><dd class="archive-detail"><a class="archive-work-link" href={withBase(`/showcase/${talk.resourceId}/`)}>查看详情 <span aria-hidden="true">→</span></a></dd></div>)}</dl>
+        <h2>附件资料</h2>
+        <ul class="archive-materials">{item.materials.map(material => <li><span>{material.title}</span><DownloadLink href={material.attachment} /></li>)}</ul>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .article-width { width: min(1160px, 100% - 48px); }
+  .event-report { font-size: 20px; line-height: 2; }
+  .article-body :global(.prose img) { width: min(760px, 100%); margin-inline: auto; }
+  .event-resources { margin-top: 64px; }
+  @media (max-width: 760px) { .article-width { width: calc(100% - 40px); }.event-report { font-size: 18px; }.event-resources { margin-top: 40px; } }
+  .archive-agenda { margin: 0 0 32px; }.archive-agenda > div { padding-block: 14px; }.archive-agenda dt { font-weight: 600; }.archive-agenda dd { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+  .archive-detail { display: flex; justify-content: flex-end; }.archive-work-link { display: inline-flex; align-items: center; gap: 10px; padding-block: 6px; color: var(--accent); font-size: 13px; font-weight: 600; }.archive-work-link > span { transition: transform .2s ease; }.archive-work-link:hover > span, .archive-work-link:focus-visible > span { transform: translateX(3px); }
+  .archive-materials { list-style: none; padding: 0; }.archive-materials li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+</style>

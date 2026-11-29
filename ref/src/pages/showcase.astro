@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ShowcaseCard from '../components/ShowcaseCard.astro';
+import { showcaseEntries } from '../data/showcase';
+
+const works = showcaseEntries;
+const filterGroups = [
+  { key: 'type', label: '内容类别', values: [...new Set(works.map(item => item.type))] },
+  { key: 'edition', label: '分组', values: [...new Set(works.map(item => item.edition))] },
+];
+---
+
+<Layout title="作品展示">
+  <PageHero eyebrow="Work Showcase" title="作品展示" />
+  <section class="listing shell" data-showcase>
+    <div class="showcase-filters" hidden>
+      {filterGroups.map(group => (
+        <div class="filter-group" role="group" aria-label={group.label}>
+          <span class="filter-label">{group.label}</span>
+          <div class="filter-options" style={`--filter-count: ${group.values.length + 1}; --filter-index: var(--filter-${group.key}-index, 0)`}>
+            <span class="filter-slider" aria-hidden="true"></span>
+            {['', ...group.values].map(value => <button type="button" data-showcase-filter={group.key} data-value={value} aria-pressed={value === ''}>{value || '全部'}</button>)}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="showcase-grid">
+      {works.map(item => <ShowcaseCard item={item} filterable />)}
+    </div>
+    <p class="showcase-empty" data-showcase-empty role="status" hidden>暂无符合条件的内容</p>
+  </section>
+</Layout>
+
+<script>
+  import { initShowcaseFilters } from '../scripts/showcase-filters.js';
+  initShowcaseFilters();
+</script>
+
+<style>
+  .showcase-grid { gap: 16px; align-items: stretch; }
+  @media (min-width: 761px) and (max-width: 1100px) { .showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .showcase-filters { display: grid; gap: 16px; padding: 24px 0 0; }
+  .filter-group { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .filter-label { padding-block: 8px; font-size: 16px; color: var(--muted); }
+  .filter-options { position: relative; display: grid; grid-template-columns: repeat(var(--filter-count), minmax(0, 1fr)); width: calc(var(--filter-count) * 88px); max-width: 100%; }
+  .filter-slider { position: absolute; inset: 6px auto 6px 0; width: calc(100% / var(--filter-count)); background: var(--accent); pointer-events: none; transform: translateX(calc(var(--filter-index, 0) * 100%)); transition: transform .32s cubic-bezier(.2, .7, .2, 1); }
+  .filter-options button { position: relative; z-index: 1; padding: 10px 8px; border: 0; background: transparent; color: var(--foreground); font-size: 16px; line-height: 1.5; transition: color .2s; }
+  .filter-options button[aria-pressed='true'] { color: white; }
+  .filter-options button:focus-visible { outline-offset: -2px; }
+  .filter-options button[aria-pressed='true']:focus-visible { outline-color: white; }
+  .showcase-empty { padding-block: 48px; text-align: center; color: var(--muted); }
+  .showcase-filters[hidden], .showcase-empty[hidden] { display: none; }
+  @media (max-width: 600px) { .filter-group { grid-template-columns: 1fr; gap: 6px; }.filter-label { padding-block: 0; }.filter-options button { padding-inline: 3px; } }
+  @media (prefers-reduced-motion: reduce) { .filter-slider, .filter-options button { transition: none; } }
+</style>

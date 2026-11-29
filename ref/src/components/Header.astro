@@ -1,0 +1,69 @@
+---
+import { navItems, siteInfo } from '../data/site';
+import { withBase } from '../utils/paths';
+
+const normalizePath = (path: string) => path.split('#')[0].replace(/\/$/, '') || '/';
+const currentPath = normalizePath(Astro.url.pathname);
+const isActive = (href: string) => {
+  const targetPath = normalizePath(withBase(href));
+  return targetPath === normalizePath(withBase('/'))
+    ? currentPath === targetPath
+    : currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+};
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={withBase('/')} aria-label={`${siteInfo.name}首页`}>
+      <span class="brand-copy">
+        <strong>{siteInfo.name}</strong>
+        <small>{siteInfo.englishName}</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {navItems.map((item) => (
+        <a href={withBase(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+          <span class="nav-label" data-label={item.label}><span>{item.label}</span></span>
+        </a>
+      ))}
+    </nav>
+
+    <button class="menu-button" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-navigation" data-menu-button>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+<div id="mobile-navigation" class="menu-panel" data-menu-panel hidden>
+  <nav class="shell" aria-label="展开导航">
+    {navItems.map((item) => <a href={withBase(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}<span aria-hidden="true">→</span></a>)}
+  </nav>
+</div>
+</header>
+
+<script>
+  const button = document.querySelector('[data-menu-button]');
+  const panel = document.querySelector('[data-menu-panel]');
+  const closeMenu = () => {
+    button?.setAttribute('aria-expanded', 'false');
+    button?.setAttribute('aria-label', '打开导航');
+    if (panel instanceof HTMLElement) panel.hidden = true;
+    document.body.classList.remove('menu-open');
+  };
+  button?.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.setAttribute('aria-label', expanded ? '打开导航' : '关闭导航');
+    if (panel instanceof HTMLElement) panel.hidden = expanded;
+    document.body.classList.toggle('menu-open', !expanded);
+  });
+  panel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      if (button instanceof HTMLElement) button.focus();
+    }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+    if (event.matches) closeMenu();
+  });
+</script>

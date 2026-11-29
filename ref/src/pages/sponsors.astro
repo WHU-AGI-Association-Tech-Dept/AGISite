@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { sponsors } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<Layout title="合作与支持">
+  <PageHero index="07" eyebrow="Partners &amp; Support" title="合作与支持" />
+  <section class="listing shell">
+    <div class="sponsor-grid">
+      {sponsors.map((sponsor) => (
+        <article class="sponsor-card">
+          <div class="logo-large"><img src={withBase(sponsor.logo)} alt={sponsor.name} width="266" height="60" loading="lazy" /></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sponsor-grid { margin-top: 0; }
+  .logo-large { display: flex; align-items: center; margin-bottom: 0; }
+  .logo-large img { width: min(180px, 100%); height: auto; object-fit: contain; }
+</style>

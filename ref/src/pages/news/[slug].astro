@@ -1,0 +1,9 @@
+---
+import { archiveItems } from '../../data/site';
+import { withBase } from '../../utils/paths';
+
+export function getStaticPaths() {
+  return archiveItems.map(item => ({ params: { slug: item.reportSlug }, props: { eventSlug: item.slug } }));
+}
+return Astro.redirect(withBase(`/archive/${Astro.props.eventSlug}`), 301);
+---

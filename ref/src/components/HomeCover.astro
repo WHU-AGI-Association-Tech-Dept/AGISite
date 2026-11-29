@@ -1,0 +1,18 @@
+---
+import { siteInfo } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<section class="institution-cover" aria-labelledby="cover-title">
+  <img src={withBase('/images/cover-placeholder.svg')} alt="封面占位图" width="1920" height="1285" loading="eager" fetchpriority="high" class="cover-photograph" />
+  <div class="cover-shade" aria-hidden="true"></div>
+  <div class="shell cover-heading">
+    <p>{siteInfo.eyebrow}</p>
+    <h1 id="cover-title">{siteInfo.name}</h1>
+    <span>{siteInfo.englishName}</span>
+  </div>
+</section>
+<a class="cover-explore" href="#news">
+  <span>浏览内容</span>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 5.5 8 10.5 13 5.5" stroke="currentColor" stroke-width="1.75" /></svg>
+</a>

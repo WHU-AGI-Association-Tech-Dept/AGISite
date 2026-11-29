@@ -1,0 +1,14 @@
+---
+interface Props {
+  index?: string;
+  eyebrow: string;
+  title: string;
+}
+
+const { eyebrow, title } = Astro.props;
+---
+
+<section class="page-hero shell">
+  <div class="section-kicker">{eyebrow}</div>
+  <h1>{title}</h1>
+</section>

@@ -1,0 +1,75 @@
+---
+import type { ShowcaseEntry } from '../data/showcase';
+import { withBase } from '../utils/paths';
+
+interface Props { item: ShowcaseEntry; filterable?: boolean; layout?: string; }
+const { item, filterable = false, layout = item.cardLayout } = Astro.props;
+const Tag = filterable ? 'button' : 'span';
+---
+
+<article class:list={['work-card', `work-card-${layout}`]} style={item.coverStyle} data-showcase-reveal data-showcase-card={filterable || undefined} data-type={filterable ? item.type : undefined} data-edition={filterable ? item.edition : undefined}>
+  <div class="work-card-media">
+    <img src={withBase(item.cover)} alt={item.coverAlt} width="1400" height="933" loading="lazy" />
+  </div>
+  <div class="work-card-copy">
+    <div class="work-card-tags">
+      <Tag type={filterable ? 'button' : undefined} data-showcase-filter={filterable ? 'edition' : undefined} data-value={filterable ? item.edition : undefined} aria-pressed={filterable ? 'false' : undefined}>{item.edition}</Tag>
+      <span aria-hidden="true">|</span>
+      <Tag type={filterable ? 'button' : undefined} data-showcase-filter={filterable ? 'type' : undefined} data-value={filterable ? item.type : undefined} aria-pressed={filterable ? 'false' : undefined}>{item.type}</Tag>
+    </div>
+    <h3><a class="work-card-link" href={withBase(`/showcase/${item.id}/`)}>{item.title}</a></h3>
+    <p class="work-card-summary">{item.summary}</p>
+    <div class="work-card-footer">
+      <div class="work-card-byline"><span>{item.author}</span><time datetime={item.eventDate.replaceAll('.', '-')}>{item.eventDate}</time></div>
+      <span class="work-card-action" aria-hidden="true">查看详情 <span>→</span></span>
+    </div>
+  </div>
+</article>
+
+<script>
+  import { initCardCorners } from '../scripts/card-corners.js';
+  import { initShowcaseReveal } from '../scripts/showcase-reveal.js';
+  initCardCorners();
+  initShowcaseReveal();
+</script>
+
+<style>
+  .work-card { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 100%; min-width: 0; overflow: hidden; border-radius: var(--card-corners, 14px); background: #dedfdf; transition: transform .35s ease, opacity .6s ease; }
+  .work-card-media { position: relative; min-height: 230px; max-height: 280px; aspect-ratio: 3 / 2; overflow: hidden; }
+  .work-card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--cover-position, 50% 50%); transform-origin: var(--cover-position, 50% 50%); transform: scale(var(--cover-scale, 1)); transition: transform .65s cubic-bezier(.2, .65, .3, 1); }
+  .work-card-copy { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 22px 24px; }
+  .work-card-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; color: var(--accent); font-size: 12px; line-height: 1.5; font-weight: 600; }
+  .work-card-tags > button { position: relative; z-index: 2; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+  .work-card-tags > button[aria-pressed='true'] { font-weight: 800; }
+  .work-card-copy h3 { margin: 0 0 16px; font-size: 22px; line-height: 1.5; overflow-wrap: anywhere; }
+  .work-card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--card-corners, 14px); }
+  .work-card-link:focus-visible { outline: none; }
+  .work-card-link:focus-visible::after { outline: 3px solid var(--accent); outline-offset: -5px; }
+  .work-card-summary { margin: 0 0 24px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+  .work-card-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; margin-top: auto; color: var(--muted); font-size: 13px; }
+  .work-card-byline { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .work-card-byline time { white-space: nowrap; }
+  .work-card-action { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .work-card-horizontal { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .work-card-horizontal .work-card-media { min-height: 320px; max-height: none; height: 100%; aspect-ratio: auto; }
+  .work-card-horizontal .work-card-copy { justify-content: center; padding: 30px; }
+  .work-card-horizontal .work-card-footer { margin-top: 8px; }
+  .work-card-portrait { grid-row: span 2; }
+  .work-card-portrait .work-card-media { min-height: 380px; max-height: none; aspect-ratio: 4 / 5; flex: 1; }
+  .work-card-portrait .work-card-copy { flex: 0; }
+  .work-card:hover .work-card-media img, .work-card:focus-within .work-card-media img { transform: scale(calc(var(--cover-scale, 1) * 1.045)); }
+  :global([data-showcase-filtered='true']) .work-card { grid-column: auto; grid-row: auto; display: flex; }
+  :global([data-showcase-filtered='true']) .work-card .work-card-media { height: auto; min-height: 230px; max-height: 280px; aspect-ratio: 3 / 2; flex: none; }
+  :global([data-showcase-filtered='true']) .work-card .work-card-copy { flex: 1; }
+  @media (max-width: 1100px) { .work-card { grid-column: auto; grid-row: auto; }.work-card-horizontal { display: flex; }.work-card-horizontal .work-card-media, .work-card-portrait .work-card-media { min-height: 230px; max-height: 280px; height: auto; aspect-ratio: 3 / 2; flex: none; }.work-card-portrait .work-card-copy { flex: 1; } }
+  @media (max-width: 760px) { .work-card-copy, .work-card-horizontal .work-card-copy { padding: 24px; }.work-card-copy h3 { font-size: 23px; }.work-card-media { min-height: 0; } }
+  @media (prefers-reduced-motion: reduce) { .work-card:hover .work-card-media img, .work-card:focus-within .work-card-media img { transform: scale(var(--cover-scale, 1)); } }
+  .work-card.is-reveal-pending { opacity: 0; transform: scale(.95); border-radius: 220px 220px 14px 14px; }
+  .work-card.is-reveal-pending > .work-card-media, .work-card.is-reveal-pending > .work-card-copy { opacity: 0; }
+  .work-card.is-reveal-entering { animation: work-card-arrive 1.1s cubic-bezier(.2, .65, .3, 1) both; }
+  .work-card.is-reveal-entering > .work-card-media, .work-card.is-reveal-entering > .work-card-copy { animation: work-card-content 1.1s ease both; }
+  @keyframes work-card-arrive { 0%, 18% { opacity: 1; transform: scale(.95); border-radius: 220px 220px 14px 14px; } 62%, 100% { opacity: 1; transform: scale(1); border-radius: var(--card-corners, 14px); } }
+  @keyframes work-card-content { 0%, 62% { opacity: 0; } 100% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .work-card.is-reveal-pending, .work-card.is-reveal-entering { animation: none; opacity: 1; transform: none; border-radius: var(--card-corners, 14px); }.work-card.is-reveal-pending > .work-card-media, .work-card.is-reveal-pending > .work-card-copy, .work-card.is-reveal-entering > .work-card-media, .work-card.is-reveal-entering > .work-card-copy { animation: none; opacity: 1; } }
+  .work-card[hidden] { display: none; }
+</style>

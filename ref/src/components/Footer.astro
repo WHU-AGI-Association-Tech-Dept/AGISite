@@ -1,0 +1,40 @@
+---
+import { siteInfo } from '../data/site';
+import { withBase } from '../utils/paths';
+---
+
+<footer id="contact" class="institutional-footer">
+  <div class="shell footer-inner">
+    <div class="footer-identity">
+      <img src={withBase('/images/brand-placeholder.svg')} alt="标识占位图" loading="lazy" width="320" height="160" />
+      <div class="footer-brand"><strong>{siteInfo.name}</strong><span>{siteInfo.englishName}</span></div>
+    </div>
+    <div class="footer-bottom">
+      <small>© {new Date().getFullYear()} {siteInfo.name}</small>
+      <a href={withBase('/contact')}>联系我们</a>
+      <a href={withBase('/image-credits')}>素材说明</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .institutional-footer { background: var(--accent); color: white; }
+  .footer-inner { padding-block: 28px 22px; }
+  .footer-identity { display: flex; align-items: center; justify-content: center; gap: 28px; }
+  .footer-identity > img { width: 160px; height: auto; flex-shrink: 0; }
+  .footer-brand { display: grid; gap: 5px; min-width: 0; }
+  .footer-brand strong { font-size: 24px; line-height: 1.4; font-weight: 600; }
+  .footer-brand > span { font: 18px/1.4 var(--latin); color: #ffffffd9; }
+  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 24px; margin-top: 20px; text-align: center; color: #ffffffc9; font-size: 12px; }
+  .footer-bottom small { font-size: inherit; }
+  .footer-bottom a { overflow-wrap: anywhere; }
+  .footer-bottom a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .institutional-footer :focus-visible { outline-color: white; }
+  @media (max-width: 500px) {
+    .footer-inner { padding-block: 24px 20px; }
+    .footer-identity { gap: 16px; }
+    .footer-identity > img { width: 118px; }
+    .footer-brand strong { font-size: 20px; }
+    .footer-brand > span { font-size: 14px; }
+  }
+</style>
