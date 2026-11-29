@@ -14,9 +14,9 @@ export const navigation = [
 ];
 
 export const departments = [
-  { id: 'technology', name: '技术部', english: 'Technology', description: '围绕具体问题协作开发，在项目中学习和分享技术。', topics: ['项目开发', '技术分享', '开源协作'], note: '具体职能与介绍待补充。' },
-  { id: 'research', name: '学术交流方向', english: 'Research & learning', description: '从论文阅读和主题讨论开始，梳理问题，交流理解。', topics: ['论文共读', '专题讨论', '学习记录'], note: '示例方向，正式部门设置待确认。' },
-  { id: 'community', name: '活动与运营方向', english: 'Community', description: '组织交流活动，记录协会的实践，让更多人参与进来。', topics: ['活动策划', '内容记录', '对外交流'], note: '示例方向，正式部门设置待确认。' },
+  { id: 'technology', image: '/images/work-assistant.svg', name: '技术部', english: 'Technology', description: '围绕具体问题协作开发，在项目中学习和分享技术。', topics: ['项目开发', '技术分享', '开源协作'], note: '具体职能与介绍待补充。' },
+  { id: 'research', image: '/images/work-reading.svg', name: '学术交流方向', english: 'Research & learning', description: '从论文阅读和主题讨论开始，梳理问题，交流理解。', topics: ['论文共读', '专题讨论', '学习记录'], note: '示例方向，正式部门设置待确认。' },
+  { id: 'community', image: '/images/work-experiment.svg', name: '活动与运营方向', english: 'Community', description: '组织交流活动，记录协会的实践，让更多人参与进来。', topics: ['活动策划', '内容记录', '对外交流'], note: '示例方向，正式部门设置待确认。' },
 ];
 
 export type Work = {

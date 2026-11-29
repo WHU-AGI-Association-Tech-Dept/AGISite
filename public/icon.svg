@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#082d45"/><text x="32" y="40" text-anchor="middle" fill="white" font-family="Georgia,serif" font-size="24">AGI</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" width="1280" height="1280" role="img" aria-labelledby="agi-badge-title agi-badge-desc">
+  <title id="agi-badge-title">AGI 蓝底圆形徽标</title>
+  <desc id="agi-badge-desc">根据提供的标志图片描摹。所有图形均为矢量路径，未嵌入位图或依赖字体。</desc>
+  <circle cx="640" cy="640" r="545" fill="#044a8f" />
+  <path d="M216 916H403 M252 916L641 255L1030 916 M847 916H1064" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="butt" stroke-linejoin="miter" />
+  <path d="M847 527H935V534H900V916H882V534H847Z" fill="#ffffff" />
+  <path d="M6150 7605 c-608 -85 -1089 -396 -1435 -928 -125 -193 -245 -487 -278 -687 -132 -775 144 -1512 748 -1995 368 -296 869 -451 1340 -415 202 15 447 73 585 136 143 67 188 91 283 154 260 172 515 492 612 768 15 40 24 52 39 52 21 0 21 -1 18 -535 l-3 -535 84 0 85 0 4 1043 c2 573 0 1046 -4 1052 -5 6 -340 10 -911 10 l-902 0 -3 -36 c-3 -35 -2 -36 35 -42 21 -4 393 -7 827 -7 l788 0 -5 -257 c-5 -289 -17 -375 -73 -560 -131 -433 -449 -820 -833 -1013 -335 -168 -866 -200 -1247 -74 -640 210 -1161 832 -1278 1522 -98 583 23 1091 372 1554 214 284 513 511 836 632 374 141 845 141 1226 0 344 -128 677 -405 813 -677 l30 -60 21 29 c12 16 42 55 69 88 26 33 47 62 47 65 0 23 -171 203 -266 281 -291 240 -663 391 -1079 439 -122 15 -428 12 -545 -4z" fill="#ffffff" stroke="none" transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" />
+</svg>

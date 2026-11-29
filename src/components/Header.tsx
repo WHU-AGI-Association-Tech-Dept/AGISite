@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -27,7 +28,7 @@ export default function Header() {
   return <header className="site-header">
     <div className="shell header-inner">
       <Link href="/" className="brand" aria-label={`${site.name}首页`} onClick={() => setOpen(false)}>
-        <span className="brand-mark" aria-hidden="true">AGI<span></span></span>
+        <Image className="brand-logo" src="/images/agi-badge.svg" alt="" width={44} height={44} priority />
         <span className="brand-copy"><strong>武汉大学 AGI 协会</strong><small>{site.englishName}</small></span>
       </Link>
       <nav className="desktop-nav" aria-label="主导航">
