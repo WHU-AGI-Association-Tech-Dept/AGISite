@@ -7,3 +7,5 @@
 三个成果封面为本项目制作的 SVG 几何示意图，不是实际项目截图。
 
 导航、页脚和浏览器图标使用 [AGI-Icons](https://github.com/WHU-AGI-Association-Tech-Dept/AGI-Icons) 中按协会提供图片描摹的 SVG 标识。当前副本对应图标仓库提交 `29f2679`。
+
+封面标题使用同一图标仓库的 `agi-monogram-bold-white.svg` 加粗白色紧凑版，替代 AGI 字体文字。

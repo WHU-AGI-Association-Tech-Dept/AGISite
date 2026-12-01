@@ -13,7 +13,7 @@ export default function HomePage() {
       <div className="cover-shade" aria-hidden="true" />
       <div className="shell cover-heading">
         <p>WUHAN UNIVERSITY</p>
-        <h1 id="cover-title">武汉大学 AGI 协会</h1>
+        <h1 id="cover-title" aria-label="武汉大学 AGI 协会"><span>武汉大学</span><Image className="cover-agi-mark" src="/images/agi-monogram-bold-white.svg" alt="" aria-hidden="true" width={900} height={720} priority /><span>协会</span></h1>
         <span>WHU AGI Association</span>
       </div>
     </section>
